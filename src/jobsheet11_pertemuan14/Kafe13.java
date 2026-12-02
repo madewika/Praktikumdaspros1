@@ -1,7 +1,7 @@
 package jobsheet11_pertemuan14;
 public class Kafe13 {
     public static void main(String[] args) {
-        Menu("Andi", true);
+        Menu("Budi", false);
         
         int totalVarian = jumlahMenu();
         System.out.println("===========================");
