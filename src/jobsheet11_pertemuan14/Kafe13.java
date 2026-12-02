@@ -1,6 +1,15 @@
 package jobsheet11_pertemuan14;
 
 public class Kafe13 {
+    public static void main(String[] args) {
+        Menu();
+        
+        int totalVarian = jumlahMenu();
+        System.out.println("===========================");
+        System.out.println("Jumlah menu yang tersedia di toko : " + totalVarian);
+        
+    }
+
     public static void Menu() {
         System.out.println("=====MENU RESTAURANT=====");
         System.out.println("1. Kopi Hitam - Rp.15.000");
@@ -11,18 +20,10 @@ public class Kafe13 {
         System.out.println("6. Mie Goreng - Rp.18.000");
         System.out.println("===========================");
         System.out.println("Silakan pilih menu yang anda inginkan");
+
     }
     public static int jumlahMenu() {
         return 6;
-    }
-
-    public static void main(String[] args) {
-        Menu();
-
-        int totalVarian = jumlahMenu();
-        System.out.println("===========================");
-        System.out.println("Jumlah menu yang tersedia di toko : " + totalVarian);
-        
     }
     
 
