@@ -1,7 +1,20 @@
 package jobsheet11_pertemuan14;
+import java.util.Scanner;
 public class Kafe13 {
     public static void main(String[] args) {
-        Menu("Budi", false);
+        Scanner wika = new Scanner(System.in);
+
+        System.out.print("Masukan nama pelanggan : ");
+        String nama = wika.nextLine();
+
+        System.out.print("Masukan Status member (true/false) : ");
+        boolean isMember = wika.nextBoolean();
+
+        System.out.print("Masukan jam kunjungan (0-23) : ");
+        int jam = wika.nextInt();
+
+        System.out.println();
+        Menu (nama, isMember, jam);
         
         int totalVarian = jumlahMenu();
         System.out.println("===========================");
@@ -9,10 +22,14 @@ public class Kafe13 {
         
     }
 
-    public static void Menu(String namaPelanggan, boolean isMember) {
-        System.out.println("Selamat datang, " + namaPelanggan + "!");
+    public static void Menu(String nama, boolean isMember, int jamKunjung) {
+        System.out.println("Selamat datang, " + nama + "!");
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+        }
+
+        if (jamKunjung>=14 && jamKunjung<=16 ) {
+            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("=====MENU RESTAURANT=====");
