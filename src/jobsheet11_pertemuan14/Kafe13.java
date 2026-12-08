@@ -12,17 +12,31 @@ public class Kafe13 {
 
         System.out.println();
         Menu (nama, isMember);
+        
+        int totalKeseluruhan=0;
+        String lanjut;
+        do {
+            System.out.print("Pilih Menu : ");
+            int pilihMenu = wika.nextInt();
 
-        System.out.print("Pilih Menu : ");
-        int pilihMenu = wika.nextInt();
+            if (pilihMenu < 1 || pilihMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Banyaknya Menu : ");
+                int banyakMenu = wika.nextInt();
 
-        System.out.print("Banyaknya Menu : ");
-        int banyakMenu = wika.nextInt();
+                int subtotal = hitungTotalHarga13(pilihMenu, banyakMenu);
+                totalKeseluruhan += subtotal;
 
-        int totalBayar = hitungTotalHarga13(pilihMenu, banyakMenu);
+            }
+            System.out.print("Apakah ingin memesan menu lain (y/n)? ");
+            lanjut = wika.next();
+            
+        } while (lanjut.equalsIgnoreCase("y"));
+       
 
         System.out.println("=====================================");
-        System.out.println("Total belanjaan mu adalah Rp." + totalBayar);
+        System.out.println("Total belanjaan mu adalah Rp." + totalKeseluruhan);
         
     }
 
