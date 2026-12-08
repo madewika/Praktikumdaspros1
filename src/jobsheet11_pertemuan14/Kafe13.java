@@ -10,26 +10,26 @@ public class Kafe13 {
         System.out.print("Masukan Status member (true/false) : ");
         boolean isMember = wika.nextBoolean();
 
-        System.out.print("Masukan jam kunjungan (0-23) : ");
-        int jam = wika.nextInt();
-
         System.out.println();
-        Menu (nama, isMember, jam);
-        
-        int totalVarian = jumlahMenu();
-        System.out.println("===========================");
-        System.out.println("Jumlah menu yang tersedia di toko : " + totalVarian);
+        Menu (nama, isMember);
+
+        System.out.print("Pilih Menu : ");
+        int pilihMenu = wika.nextInt();
+
+        System.out.print("Banyaknya Menu : ");
+        int banyakMenu = wika.nextInt();
+
+        int totalBayar = hitungTotalHarga13(pilihMenu, banyakMenu);
+
+        System.out.println("=====================================");
+        System.out.println("Total belanjaan mu adalah Rp." + totalBayar);
         
     }
 
-    public static void Menu(String nama, boolean isMember, int jamKunjung) {
+    public static void Menu(String nama, boolean isMember) {
         System.out.println("Selamat datang, " + nama + "!");
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
-
-        if (jamKunjung>=14 && jamKunjung<=16 ) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("=====MENU RESTAURANT=====");
@@ -43,8 +43,13 @@ public class Kafe13 {
         System.out.println("Silakan pilih menu yang anda inginkan");
 
     }
-    public static int jumlahMenu() {
-        return 6;
+
+    public static int hitungTotalHarga13(int pilihanMenu, int banyakItem){
+        int[] hargaitems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargatotal = hargaitems [pilihanMenu-1]*banyakItem;
+        return hargatotal;
+
     }
     
 
