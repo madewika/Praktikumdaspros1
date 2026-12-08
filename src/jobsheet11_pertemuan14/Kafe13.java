@@ -11,7 +11,7 @@ public class Kafe13 {
         boolean isMember = wika.nextBoolean();
 
         System.out.println();
-        Menu (nama, isMember);
+        Menu (nama);
         
         int totalKeseluruhan=0;
         String lanjut;
@@ -36,15 +36,21 @@ public class Kafe13 {
        
 
         System.out.println("=====================================");
-        System.out.println("Total belanjaan mu adalah Rp." + totalKeseluruhan);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = wika.next();
+
+        int besarDiskon = hitungDiskon(totalKeseluruhan, kodePromo, isMember);
+        int totalBayar = totalKeseluruhan- besarDiskon;
+
+        System.out.println("\n===== RINCIAN PEMBAYARAN =====");
+        System.out.println("Total harga       : Rp" + totalKeseluruhan);
+        System.out.println("Besar diskon      : Rp" + besarDiskon);
+        System.out.println("Total harus bayar : Rp" + totalBayar);
         
     }
 
-    public static void Menu(String nama, boolean isMember) {
+    public static void Menu(String nama) {
         System.out.println("Selamat datang, " + nama + "!");
-        if (isMember) {
-            System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
-        }
 
         System.out.println("=====MENU RESTAURANT=====");
         System.out.println("1. Kopi Hitam - Rp.15.000");
@@ -64,6 +70,25 @@ public class Kafe13 {
         int hargatotal = hargaitems [pilihanMenu-1]*banyakItem;
         return hargatotal;
 
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskonPromo = (total * 50) / 100;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskonPromo = (total * 30) / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = (total * 10) / 100;
+        }
+
+        return diskonPromo + diskonMember;
     }
     
 
